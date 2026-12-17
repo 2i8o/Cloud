@@ -1,61 +1,59 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>تصور مبدئي - RCU والخدج</title>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>تصور قبل التعديل — العناية والخدج</title>
 <style>
-body{font-family:system-ui,Tahoma,sans-serif;background:#f3f5f8;margin:0;padding:20px;color:#1b2430}
-h2{margin:24px 0 8px;font-size:18px} .note{font-size:13px;color:#5b6675;margin:0 0 10px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:16px}
-.card{background:#fff;border-radius:10px;padding:14px;box-shadow:0 1px 4px #0002}
-table{width:100%;border-collapse:collapse;font-size:15px}
-th{background:#e8edf3;padding:8px;text-align:right;font-size:13px}
-td{padding:9px 8px;border-bottom:1px solid #eef1f5}
-.room{font-weight:700;font-size:18px;display:inline-flex;align-items:center;gap:4px}
-.r{font-size:11px;font-weight:700;background:#b3261e;color:#fff;border-radius:4px;padding:1px 5px;position:relative;top:-6px}
-.r2{font-size:11px;font-weight:700;border:2px solid #b3261e;color:#b3261e;border-radius:50%;padding:0 4px;position:relative;top:-6px}
-.nb{display:inline-block;width:14px;height:14px;border-radius:50%;background:#2e9e4f;vertical-align:middle;margin-inline-start:6px}
-.rs{font-size:13px;font-weight:700;color:#b3261e;line-height:0;margin-inline-start:3px}.rs i{font-style:normal;font-size:10px;position:relative;top:5px}
-.sel{background:#fff7d6}
-.tag{font-size:12px;color:#5b6675}
-.dlg{border:2px solid #1b2430;border-radius:10px;padding:14px;background:#fff;max-width:340px;margin:6px 0}
-.dlg b{display:block;margin-bottom:8px}
-button{font:inherit;padding:8px 12px;border-radius:6px;border:1px solid #889;background:#fff;margin:3px;cursor:pointer}
-button.p{background:#1b5fd1;color:#fff;border-color:#1b5fd1} button.d{background:#b3261e;color:#fff;border-color:#b3261e}
+:root{--blue:#0b4f91;--soft:rgba(11,79,145,.08);--ok:#065f46;--okbg:#d1fae5;--bad:#991b1b;--tx:#0f1e33;--el:#f5f8fc;--bd:rgba(11,79,145,.34)}
+body{font-family:system-ui,Tahoma,sans-serif;background:#e9eef5;margin:0;padding:18px;color:var(--tx)}
+h2{font-size:17px;margin:22px 0 6px;color:var(--blue)} .n{font-size:13px;color:#4a5a70;margin:0 0 8px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:14px}
+.c{background:#fff;border:1px solid var(--bd);border-radius:10px;padding:10px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{background:var(--el);padding:7px;font-size:12px;text-align:center}
+td{padding:7px 6px;border-bottom:1px solid #e5ebf3;text-align:center}
+td.rm{width:78px;font-weight:800}
+.rb{display:inline-flex;align-items:center;gap:3px;background:none;border:0;font:inherit;color:inherit;cursor:pointer;padding:0;min-height:28px}
+/* R + رقم السرير أسفل يمين R */
+.rm .R{position:relative;display:inline-block;color:var(--bad);font-size:13px;font-weight:800;line-height:1;padding-inline-end:7px}
+.rm .R i{position:absolute;right:0;bottom:-5px;font-style:normal;font-size:9px;line-height:1}
+.baby{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;border:1px solid #9bd8bd;background:var(--okbg);color:var(--ok);font-size:14px;cursor:pointer;margin-inline-start:6px}
+.st{background:var(--soft);border-radius:12px;padding:2px 8px;font-size:12px}
+.tag{font-size:12px;font-weight:700;color:#fff;background:var(--blue);border-radius:4px;padding:1px 7px;display:inline-block;margin-bottom:6px}
+.pop{border:2px solid var(--blue);border-radius:10px;padding:10px;background:#fff}
+.pop h4{margin:0 0 6px;color:var(--blue);font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;font-size:13px;color:#33465e;margin-bottom:8px}
+button.a{font:inherit;font-size:13px;padding:6px 12px;border-radius:6px;border:1px solid var(--bd);background:var(--soft);color:var(--blue);cursor:pointer;margin-inline-end:6px}
+button.q{background:#fff} button.x{background:var(--bad);border-color:var(--bad);color:#fff}
+.arrow{text-align:center;color:#7a8aa0;font-size:12px;margin:4px 0}
 </style></head><body>
-<h1 style="font-size:20px">تصور مبدئي — مبني على وصفك فقط (لم أجد كود الشاشات الفعلي في المستودع)</h1>
+<h1 style="font-size:19px;margin:0">تصور قبل التعديل — لم يُغيَّر أي كود في النظام</h1>
+<p class="n">الألوان من رموز التصميم الفعلية (الوضع الفاتح). الأسماء والأرقام وهمية.</p>
 
-<h2>1) علامة RCU بجانب رقم الغرفة بدون إزاحة الرقم</h2>
-<p class="note">ثلاثة أشكال للمقارنة. الغرفة 12 و 14 في العناية المركزة.</p>
-<div class="grid">
- <div class="card"><div class="tag">أ) R مع رقم السرير صغيراً في الأسفل (المقترح المعدّل)</div>
-  <table><tr><th>الغرفة</th><th>المريض</th></tr>
-  <tr><td><span class="room">11</span></td><td>محمد س.</td></tr>
-  <tr><td><span class="room">12<span class="rs">R<i>2</i></span></span></td><td>علي ك.</td></tr>
-  <tr><td><span class="room">13</span></td><td>سارة ح.</td></tr>
-  <tr><td><span class="room">14<span class="rs">R<i>2</i></span></span></td><td>أحمد م.</td></tr></table></div>
- <div class="card"><div class="tag">ب) شارة ملوّنة صغيرة "R"</div>
-  <table><tr><th>الغرفة</th><th>المريض</th></tr>
-  <tr><td><span class="room">11</span></td><td>محمد س.</td></tr>
-  <tr><td><span class="room">12<span class="r">RCU</span></span></td><td>علي ك.</td></tr>
-  <tr><td><span class="room">13</span></td><td>سارة ح.</td></tr>
-  <tr><td><span class="room">14<span class="r">RCU</span></span></td><td>أحمد م.</td></tr></table></div>
- <div class="card"><div class="tag">ج) دائرة حول حرف R</div>
-  <table><tr><th>الغرفة</th><th>المريض</th></tr>
-  <tr><td><span class="room">11</span></td><td>محمد س.</td></tr>
-  <tr><td><span class="room">12<span class="r2">R</span></span></td><td>علي ك.</td></tr>
-  <tr><td><span class="room">13</span></td><td>سارة ح.</td></tr>
-  <tr><td><span class="room">14<span class="r2">R</span></span></td><td>أحمد م.</td></tr></table></div>
+<h2>١) جدول الردهة: R + رقم السرير يظهران فقط لمن أُضيف إلى العناية</h2>
+<div class="g">
+ <div class="c"><span class="tag">جدول الغرف</span>
+  <table><tr><th>الغرفة</th><th>اسم المريض</th><th>حالة المريض</th></tr>
+  <tr><td class="rm"><button class="rb">11</button></td><td>سارة ح.</td><td><span class="st">راقد</span></td></tr>
+  <tr style="background:#fff9e6"><td class="rm"><button class="rb">12 <span class="R">R<i>2</i></span></button></td><td>علي ك.</td><td><span class="st">راقد</span></td></tr>
+  <tr><td class="rm"><button class="rb">13</button></td><td>منى ع. <span class="baby" title="خدج">👶</span></td><td><span class="st">راقد</span></td></tr>
+  <tr><td class="rm"><button class="rb">14</button></td><td>أحمد م.</td><td><span class="st">راقد</span></td></tr></table>
+  <p class="n" style="margin-top:8px">• الغرفة 12 فقط فيها R (سرير 2). • الغرفة 13 فيها أيقونة الخدج الخضراء. • لا قسم "العناية" ولا "وحدة الخدج" تحت الجدول.</p></div>
+ <div class="c"><span class="tag">بعد الضغط على رقم 12</span>
+  <div class="pop"><h4>العناية المركزة · علي ك. · غرفة 12 · سرير 2</h4>
+   <div class="row"><span>العمر: 54</span><span>العملية: قسطرة</span><span>د. حسن</span><span>دخول العناية: 09:40</span></div>
+   <button class="a">نقل</button><button class="a q">خروج من العناية</button></div>
+  <div class="arrow">▼ بعد الضغط على "خروج من العناية"</div>
+  <div class="pop" style="border-color:var(--bad)"><h4 style="color:var(--bad)">تأكيد: إخراج «علي ك.» غرفة 12 من العناية؟</h4>
+   <button class="a x">نعم، إخراج</button><button class="a q">رجوع</button></div></div>
 </div>
 
-<h2>2) الخدج: أيقونة خضراء فقط، بدون صف في جدول الغرف</h2>
-<div class="grid">
- <div class="card"><table><tr><th>الغرفة</th><th>المريض</th></tr>
-  <tr><td><span class="room">11</span></td><td>محمد س.</td></tr>
-  <tr class="sel"><td><span class="room">12<span class="r">RCU</span></span></td><td>علي ك. <span class="nb" title="خديج"></span></td></tr>
-  <tr><td><span class="room">13</span></td><td>سارة ح. <span class="nb"></span></td></tr></table>
-  <p class="note">الصف 12 محدد (ضغط) → تظهر الإجراءات:</p></div>
- <div class="card"><div class="dlg"><b>علي ك. — غرفة 12 (RCU)</b>
-   <button class="p">نقل من الخدج</button><button class="d">إخراج من الخدج</button><button>إلغاء</button></div>
-  <div class="dlg"><b>تأكيد: إخراج «علي ك.» غرفة 12 من الخدج؟</b>
-   <div class="note">لا يمكن التراجع من هذه الشاشة.</div>
-   <button class="d">نعم، إخراج</button><button>رجوع</button></div></div>
+<h2>٢) الخدج: الضغط على الأيقونة يعرض المعلومات والإجراءات</h2>
+<div class="g">
+ <div class="c"><span class="tag">بعد الضغط على أيقونة الطفل (غرفة 13)</span>
+  <div class="pop"><h4>الخدج · منى ع.</h4>
+   <div class="row"><b>ابن منى</b><span>العمر: 3 ساعات</span><span>د. هدى</span><span>الدخول: 11:05</span></div>
+   <button class="a q">إخراج</button></div></div>
+ <div class="c"><span class="tag">تأكيد قبل الإجراء</span>
+  <div class="pop" style="border-color:var(--bad)"><h4 style="color:var(--bad)">تأكيد: إخراج «ابن منى · المولود 1» من الخدج؟</h4>
+   <button class="a x">نعم، إخراج</button><button class="a q">رجوع</button></div>
+  <p class="n" style="margin-top:8px">في الكود الحالي إجراء الخدج هو "إخراج" فقط. لم أضف "نقل" لأن معناه غير محدد.</p></div>
 </div>
 </body></html>
