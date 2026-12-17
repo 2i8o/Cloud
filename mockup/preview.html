@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>تصور مبدئي - RCU والخدج</title>
+<style>
+body{font-family:system-ui,Tahoma,sans-serif;background:#f3f5f8;margin:0;padding:20px;color:#1b2430}
+h2{margin:24px 0 8px;font-size:18px} .note{font-size:13px;color:#5b6675;margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:16px}
+.card{background:#fff;border-radius:10px;padding:14px;box-shadow:0 1px 4px #0002}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{background:#e8edf3;padding:8px;text-align:right;font-size:13px}
+td{padding:9px 8px;border-bottom:1px solid #eef1f5}
+.room{font-weight:700;font-size:18px;display:inline-flex;align-items:center;gap:4px}
+.r{font-size:11px;font-weight:700;background:#b3261e;color:#fff;border-radius:4px;padding:1px 5px;position:relative;top:-6px}
+.r2{font-size:11px;font-weight:700;border:2px solid #b3261e;color:#b3261e;border-radius:50%;padding:0 4px;position:relative;top:-6px}
+.nb{display:inline-block;width:14px;height:14px;border-radius:50%;background:#2e9e4f;vertical-align:middle;margin-inline-start:6px}
+.sel{background:#fff7d6}
+.tag{font-size:12px;color:#5b6675}
+.dlg{border:2px solid #1b2430;border-radius:10px;padding:14px;background:#fff;max-width:340px;margin:6px 0}
+.dlg b{display:block;margin-bottom:8px}
+button{font:inherit;padding:8px 12px;border-radius:6px;border:1px solid #889;background:#fff;margin:3px;cursor:pointer}
+button.p{background:#1b5fd1;color:#fff;border-color:#1b5fd1} button.d{background:#b3261e;color:#fff;border-color:#b3261e}
+</style></head><body>
+<h1 style="font-size:20px">تصور مبدئي — مبني على وصفك فقط (لم أجد كود الشاشات الفعلي في المستودع)</h1>
+
+<h2>1) علامة RCU بجانب رقم الغرفة بدون إزاحة الرقم</h2>
+<p class="note">ثلاثة أشكال للمقارنة. الغرفة 12 و 14 في العناية المركزة.</p>
+<div class="grid">
+ <div class="card"><div class="tag">أ) حرف R² كما اقترحت</div>
+  <table><tr><th>الغرفة</th><th>المريض</th></tr>
+  <tr><td><span class="room">11</span></td><td>محمد س.</td></tr>
+  <tr><td><span class="room">12<sup style="font-size:11px">R²</sup></span></td><td>علي ك.</td></tr>
+  <tr><td><span class="room">13</span></td><td>سارة ح.</td></tr>
+  <tr><td><span class="room">14<sup style="font-size:11px">R²</sup></span></td><td>أحمد م.</td></tr></table></div>
+ <div class="card"><div class="tag">ب) شارة ملوّنة صغيرة "R"</div>
+  <table><tr><th>الغرفة</th><th>المريض</th></tr>
+  <tr><td><span class="room">11</span></td><td>محمد س.</td></tr>
+  <tr><td><span class="room">12<span class="r">RCU</span></span></td><td>علي ك.</td></tr>
+  <tr><td><span class="room">13</span></td><td>سارة ح.</td></tr>
+  <tr><td><span class="room">14<span class="r">RCU</span></span></td><td>أحمد م.</td></tr></table></div>
+ <div class="card"><div class="tag">ج) دائرة حول حرف R</div>
+  <table><tr><th>الغرفة</th><th>المريض</th></tr>
+  <tr><td><span class="room">11</span></td><td>محمد س.</td></tr>
+  <tr><td><span class="room">12<span class="r2">R</span></span></td><td>علي ك.</td></tr>
+  <tr><td><span class="room">13</span></td><td>سارة ح.</td></tr>
+  <tr><td><span class="room">14<span class="r2">R</span></span></td><td>أحمد م.</td></tr></table></div>
+</div>
+
+<h2>2) الخدج: أيقونة خضراء فقط، بدون صف في جدول الغرف</h2>
+<div class="grid">
+ <div class="card"><table><tr><th>الغرفة</th><th>المريض</th></tr>
+  <tr><td><span class="room">11</span></td><td>محمد س.</td></tr>
+  <tr class="sel"><td><span class="room">12<span class="r">RCU</span></span></td><td>علي ك. <span class="nb" title="خديج"></span></td></tr>
+  <tr><td><span class="room">13</span></td><td>سارة ح. <span class="nb"></span></td></tr></table>
+  <p class="note">الصف 12 محدد (ضغط) → تظهر الإجراءات:</p></div>
+ <div class="card"><div class="dlg"><b>علي ك. — غرفة 12 (RCU)</b>
+   <button class="p">نقل من الخدج</button><button class="d">إخراج من الخدج</button><button>إلغاء</button></div>
+  <div class="dlg"><b>تأكيد: إخراج «علي ك.» غرفة 12 من الخدج؟</b>
+   <div class="note">لا يمكن التراجع من هذه الشاشة.</div>
+   <button class="d">نعم، إخراج</button><button>رجوع</button></div></div>
+</div>
+</body></html>
